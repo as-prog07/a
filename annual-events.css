@@ -1,0 +1,511 @@
+/* 年間行事ページ */
+
+.annual-events-page {
+  padding: clamp(40px, 6vw, 72px) 0 clamp(72px, 10vw, 112px);
+  background: #fff;
+  color: var(--text);
+  font-family: ui-rounded, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+}
+
+.ae-inner {
+  width: min(820px, calc(100% - clamp(16px, 5vw, 56px)));
+  margin-inline: auto;
+}
+
+.ae-intro,
+.ae-major-intro {
+  position: relative;
+  text-align: center;
+  margin-bottom: clamp(40px, 6vw, 56px);
+}
+
+.ae-major-intro {
+  margin-top: clamp(56px, 8vw, 88px);
+  margin-bottom: clamp(36px, 5vw, 48px);
+}
+
+.ae-leaf--title {
+  display: block;
+  margin: 0 auto 10px;
+  opacity: 0.92;
+}
+
+.ae-title,
+.ae-major-title {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--heading);
+}
+
+.ae-major-title {
+  font-size: clamp(20px, 2.6vw, 26px);
+}
+
+.ae-title-rule {
+  display: block;
+  width: var(--heading-underline-width);
+  height: 0;
+  margin: var(--heading-underline-margin-top) auto 0;
+  border: 0;
+  border-top: var(--heading-underline);
+}
+
+/* --- タイムライン --- */
+
+.ae-timeline {
+  --ae-row-gap: clamp(22px, 3.2vw, 32px);
+  --ae-polaroid-pin: url("img/annual-events/pin.png");
+  --ae-polaroid-1: url("img/annual-events/photo-04.png");
+  --ae-polaroid-2: url("img/annual-events/photo-06.png");
+  --ae-polaroid-3: url("img/annual-events/photo-09.png");
+  --ae-polaroid-4: url("img/annual-events/photo-12.png");
+  --ae-polaroid-w: 300px;
+  --ae-polaroid-h: 200px;
+  --ae-polaroid-gap: clamp(6px, 1.5vw, 16px);
+  --ae-pin-size: clamp(48px, 8vw, 64px);
+  --ae-polaroid-half-h: calc(var(--ae-polaroid-h) / 2);
+  --ae-pin-nudge: clamp(8px, 1.6vw, 14px);
+  /* 画鋲だけを上へ（ポラロイド位置はそのまま） */
+  --ae-pin-lift: 10px;
+  /* 左側ポラロイド（6・12月）の画鋲だけ、枠位置はそのままに少し左へ */
+  --ae-left-pin-shift: 14px;
+  /* ポラロイド（画像）と画鋲を同じ角度で斜めに */
+  --ae-tilt-04: 8.5deg;
+  --ae-tilt-06: -8deg;
+  --ae-tilt-09: 8deg;
+  --ae-tilt-12: -8.5deg;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ae-row-gap);
+  padding-inline: clamp(14px, 3.5vw, 40px);
+}
+
+.ae-month {
+  position: relative;
+  width: 100%;
+}
+
+/* 見本：中央付近を軸に左右へ蛇行する月ブロック */
+.ae-month--zig {
+  display: flex;
+  width: 100%;
+  max-width: min(100%, 560px);
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.ae-month--zig .ae-month-body {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.5vw, 22px);
+  margin: 0;
+  max-width: none;
+}
+
+.ae-month--zig-04 {
+  justify-content: flex-start;
+  padding-left: clamp(8px, 3.5vw, 40px);
+}
+
+.ae-month--zig-05 {
+  justify-content: center;
+}
+
+.ae-month--zig-06 {
+  justify-content: center;
+  padding-left: clamp(48px, 11vw, 120px);
+}
+
+.ae-month--zig-07 {
+  justify-content: flex-end;
+  padding-right: clamp(12px, 5vw, 52px);
+}
+
+.ae-month--zig-08 {
+  justify-content: center;
+  padding-left: clamp(40px, 9vw, 108px);
+}
+
+.ae-month--zig-09 {
+  justify-content: center;
+  padding-right: clamp(44px, 10vw, 118px);
+}
+
+.ae-month--zig-10 {
+  justify-content: flex-start;
+  padding-left: clamp(4px, 2.5vw, 28px);
+}
+
+.ae-month--zig-11 {
+  justify-content: center;
+  padding-right: clamp(40px, 9vw, 104px);
+}
+
+.ae-month--zig-12 {
+  justify-content: center;
+  padding-left: clamp(40px, 9vw, 104px);
+}
+
+.ae-month--zig-01 {
+  justify-content: flex-end;
+  padding-right: clamp(8px, 4vw, 44px);
+}
+
+.ae-month--zig-02 {
+  justify-content: center;
+  padding-left: clamp(36px, 8.5vw, 100px);
+}
+
+.ae-month--zig-03 {
+  justify-content: center;
+  padding-right: clamp(36px, 8.5vw, 100px);
+}
+
+/* 右寄りの月は「行事 → 丸」で丸を右側に */
+.ae-month--zig-07 .ae-month-body,
+.ae-month--zig-08 .ae-month-body,
+.ae-month--zig-12 .ae-month-body,
+.ae-month--zig-01 .ae-month-body,
+.ae-month--zig-02 .ae-month-body {
+  flex-direction: row-reverse;
+}
+
+.ae-month--zig-04 .ae-month-body,
+.ae-month--zig-05 .ae-month-body,
+.ae-month--zig-06 .ae-month-body,
+.ae-month--zig-09 .ae-month-body,
+.ae-month--zig-10 .ae-month-body,
+.ae-month--zig-11 .ae-month-body,
+.ae-month--zig-03 .ae-month-body {
+  flex-direction: row;
+}
+
+.ae-month-circle {
+  flex: 0 0 auto;
+  width: 92px;
+  height: 92px;
+  margin: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.65) inset,
+    0 10px 28px rgba(63, 47, 31, 0.07);
+}
+
+.ae-month-label {
+  font-size: clamp(15px, 2.4vw, 17px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #4a4038;
+}
+
+.ae-month--07 .ae-month-label {
+  color: #5c4f32;
+}
+
+.ae-month--01 .ae-month-label {
+  color: var(--heading);
+}
+
+.ae-event-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(13.5px, 1.35vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.ae-month--zig-07 .ae-event-list,
+.ae-month--zig-08 .ae-event-list,
+.ae-month--zig-12 .ae-event-list,
+.ae-month--zig-01 .ae-event-list,
+.ae-month--zig-02 .ae-event-list {
+  text-align: right;
+}
+
+.ae-month--zig-04 .ae-event-list,
+.ae-month--zig-05 .ae-event-list,
+.ae-month--zig-06 .ae-event-list,
+.ae-month--zig-09 .ae-event-list,
+.ae-month--zig-10 .ae-event-list,
+.ae-month--zig-11 .ae-event-list,
+.ae-month--zig-03 .ae-event-list {
+  text-align: left;
+}
+
+/* 月ごとのパステル（丸の背景） */
+.ae-month--04 .ae-month-circle {
+  background: #ffd6e4;
+}
+.ae-month--05 .ae-month-circle {
+  background: #c5f0e6;
+}
+.ae-month--06 .ae-month-circle {
+  background: #c9e7ff;
+}
+.ae-month--07 .ae-month-circle {
+  background: #fff3b0;
+}
+.ae-month--08 .ae-month-circle {
+  background: #f2e6d4;
+}
+.ae-month--09 .ae-month-circle {
+  background: #e3e4e8;
+}
+.ae-month--10 .ae-month-circle {
+  background: #ffd9b8;
+}
+.ae-month--11 .ae-month-circle {
+  background: #e8d9c8;
+}
+.ae-month--12 .ae-month-circle {
+  background: #cfefff;
+}
+.ae-month--01 .ae-month-circle {
+  background: #fdfcfa;
+  box-shadow:
+    0 0 0 1px rgba(63, 47, 31, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 28px rgba(63, 47, 31, 0.06);
+}
+.ae-month--02 .ae-month-circle {
+  background: #dff5c8;
+}
+.ae-month--03 .ae-month-circle {
+  background: #ffd6ea;
+}
+
+/* タイムライン横：大きめポラロイド（::after）＋白枠に刺さったピン（::before） */
+.ae-month--zig.ae-month--04::after,
+.ae-month--zig.ae-month--06::after,
+.ae-month--zig.ae-month--09::after,
+.ae-month--zig.ae-month--12::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  box-sizing: border-box;
+  pointer-events: none;
+  width: var(--ae-polaroid-w);
+  height: var(--ae-polaroid-h);
+  border: 10px solid #fff;
+  border-top-width: 12px;
+  border-bottom-width: 22px;
+  border-radius: clamp(11px, 1.8vw, 17px);
+  box-shadow:
+    0 0 0 1px rgba(63, 47, 31, 0.06),
+    0 14px 38px rgba(63, 47, 31, 0.1),
+    0 4px 12px rgba(63, 47, 31, 0.06);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.ae-month--zig.ae-month--04::before,
+.ae-month--zig.ae-month--06::before,
+.ae-month--zig.ae-month--09::before,
+.ae-month--zig.ae-month--12::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: calc(50% - var(--ae-polaroid-half-h));
+  width: var(--ae-pin-size);
+  height: var(--ae-pin-size);
+  background: var(--ae-polaroid-pin) center / contain no-repeat;
+  transform-origin: 50% 88%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+}
+
+.ae-month--zig.ae-month--04::after {
+  left: calc(100% + var(--ae-polaroid-gap));
+  right: auto;
+  transform: translateY(-50%) rotate(var(--ae-tilt-04));
+  transform-origin: 40% 50%;
+  background-image: var(--ae-polaroid-1);
+}
+
+.ae-month--zig.ae-month--04::before {
+  left: calc(100% + var(--ae-polaroid-gap) + var(--ae-polaroid-w) / 2);
+  right: auto;
+  transform: translate(-50%, calc(-1 * var(--ae-pin-nudge) - var(--ae-pin-lift))) rotate(var(--ae-tilt-04));
+}
+
+.ae-month--zig.ae-month--06::after {
+  right: calc(100% + var(--ae-polaroid-gap));
+  left: auto;
+  transform: translateY(-50%) rotate(var(--ae-tilt-06));
+  transform-origin: 60% 50%;
+  background-image: var(--ae-polaroid-2);
+}
+
+.ae-month--zig.ae-month--06::before {
+  left: calc(0px - var(--ae-polaroid-w) / 2 - var(--ae-left-pin-shift));
+  right: auto;
+  transform: translate(-50%, calc(-1 * var(--ae-pin-nudge) - var(--ae-pin-lift))) rotate(var(--ae-tilt-06));
+}
+
+.ae-month--zig.ae-month--09::after {
+  left: calc(100% + var(--ae-polaroid-gap));
+  right: auto;
+  transform: translateY(-50%) rotate(var(--ae-tilt-09));
+  transform-origin: 40% 50%;
+  background-image: var(--ae-polaroid-3);
+}
+
+.ae-month--zig.ae-month--09::before {
+  left: calc(100% + var(--ae-polaroid-gap) + var(--ae-polaroid-w) / 2);
+  right: auto;
+  transform: translate(-50%, calc(-1 * var(--ae-pin-nudge) - var(--ae-pin-lift))) rotate(var(--ae-tilt-09));
+}
+
+.ae-month--zig.ae-month--12::after {
+  right: calc(100% + var(--ae-polaroid-gap));
+  left: auto;
+  transform: translateY(-50%) rotate(var(--ae-tilt-12));
+  transform-origin: 60% 50%;
+  background-image: var(--ae-polaroid-4);
+}
+
+.ae-month--zig.ae-month--12::before {
+  left: calc(0px - var(--ae-polaroid-w) / 2 - var(--ae-left-pin-shift));
+  right: auto;
+  transform: translate(-50%, calc(-1 * var(--ae-pin-nudge) - var(--ae-pin-lift))) rotate(var(--ae-tilt-12));
+}
+
+/* --- 三大行事 --- */
+
+.ae-major-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vw, 56px);
+}
+
+.ae-major-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 36px);
+  align-items: center;
+}
+
+.ae-major-row--reverse .ae-major-media {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.ae-major-row--reverse .ae-major-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ae-major-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(14px, 2.2vw, 20px);
+  box-shadow: 0 14px 36px rgba(63, 47, 31, 0.1);
+}
+
+.ae-major-name {
+  margin: 0 0 0.65em;
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--heading);
+}
+
+.ae-major-text {
+  margin: 0;
+  font-size: clamp(13.5px, 1.25vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* --- レスポンシブ --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-month--zig.ae-month--04::after,
+  .ae-month--zig.ae-month--06::after,
+  .ae-month--zig.ae-month--09::after,
+  .ae-month--zig.ae-month--12::after {
+    transform: translateY(-50%) rotate(0deg);
+  }
+
+  .ae-month--zig.ae-month--04::before,
+  .ae-month--zig.ae-month--09::before {
+    transform: translate(-50%, calc(-1 * var(--ae-pin-nudge) - var(--ae-pin-lift))) rotate(0deg);
+  }
+
+  .ae-month--zig.ae-month--06::before,
+  .ae-month--zig.ae-month--12::before {
+    transform: translate(-50%, calc(-1 * var(--ae-pin-nudge) - var(--ae-pin-lift))) rotate(0deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .ae-month--zig {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+    max-width: 100%;
+    margin-top: 0;
+  }
+
+  .ae-month--zig .ae-month-body {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ae-month--zig .ae-event-list {
+    text-align: center;
+  }
+
+  .ae-timeline {
+    --ae-row-gap: clamp(18px, 2.8vw, 26px);
+  }
+}
+
+@media (max-width: 720px) {
+  .ae-timeline {
+    --ae-row-gap: clamp(20px, 3vw, 28px);
+  }
+
+  .ae-month--zig.ae-month--04::after,
+  .ae-month--zig.ae-month--06::after,
+  .ae-month--zig.ae-month--09::after,
+  .ae-month--zig.ae-month--12::after,
+  .ae-month--zig.ae-month--04::before,
+  .ae-month--zig.ae-month--06::before,
+  .ae-month--zig.ae-month--09::before,
+  .ae-month--zig.ae-month--12::before {
+    content: none;
+  }
+
+  .ae-major-row,
+  .ae-major-row--reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .ae-major-row .ae-major-media,
+  .ae-major-row--reverse .ae-major-media {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ae-major-row .ae-major-copy,
+  .ae-major-row--reverse .ae-major-copy {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
